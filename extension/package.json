@@ -1,0 +1,57 @@
+{
+  "name": "local-coder",
+  "displayName": "Local Coder (Rust Core)",
+  "description": "Offline local LLM coding assistant powered by a lightweight Rust CLI (Ollama / llama.cpp / LM Studio)",
+  "version": "0.1.0",
+  "publisher": "local-dev",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "localCoder.ask",
+        "title": "Local Coder: Ask"
+      },
+      {
+        "command": "localCoder.editCurrentFile",
+        "title": "Local Coder: Edit Current File"
+      }
+    ],
+    "configuration": {
+      "title": "Local Coder",
+      "properties": {
+        "localCoder.binaryPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the compiled local-coder Rust binary. Leave empty to auto-detect rust-core/target/{release,debug}/local-coder in the workspace."
+        },
+        "localCoder.baseUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:11434/v1",
+          "description": "OpenAI-compatible base URL (Ollama, llama.cpp, LM Studio)."
+        },
+        "localCoder.model": {
+          "type": "string",
+          "default": "qwen3:14b ",
+          "description": "Local model name to invoke."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}

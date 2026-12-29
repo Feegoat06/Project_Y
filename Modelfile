@@ -1,0 +1,2 @@
+FROM /Users/feegoat06/.ollama/models/blobs/sha256-30c83da425db2324444b6a6cecaf4c410038a2ec73a78de2436879dc0316a371
+PARAMETER num_ctx 16384

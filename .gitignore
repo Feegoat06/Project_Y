@@ -1,0 +1,11 @@
+# Rust
+rust-core/target/
+
+# VS Code Extension
+extension/node_modules/
+extension/out/
+extension/bin/
+extension/*.vsix
+
+# OS / Editor
+.DS_Store
